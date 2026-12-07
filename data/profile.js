@@ -140,7 +140,7 @@ export const profile = {
         { date: "2022", title: "A three-meter glass bridge prototype", detail: "NYCxDesign Festival activity, Eventscape, NY." },
         { date: "2025", title: "Using origami to design more sustainable structures", detail: "Thomas Jefferson University News Pages." },
         { date: "2022", title: "R+D Award: Tortuca", detail: "Architect, pages 70-71." },
-        { date: "2020", title: "Sabin Design Lab: PolyBrick Series", detail: "A+U Magazine, 595:162-173." }
+        { date: "2020", title: "Sabin Design Lab: PolyBrick Series", detail: "A+U Magazine, 595:162-173."}
       ]
     },
     {
