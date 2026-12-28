@@ -1,0 +1,8 @@
+2026 Fall
+The University of Arizona
+Undergraduate Lecture
+ARC 321: Structures
+
+Students: All third-year B.Arch. students
+
+Description: This course introduces fundamental principles of structural behavior and structural design for architecture, with emphasis on developing structural intuition that can directly support architectural design rather than on extensive mathematical calculation. Topics include forces and equilibrium, graphic statics, tension and compression structures, beams, columns, trusses, member sizing, gravity and lateral systems, structural materials, connections, foundations, and computational structural analysis.

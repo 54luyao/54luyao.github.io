@@ -1,5 +1,29 @@
 export const courses = [
   {
+    "semester": "2026 Fall",
+    "institution": "The University of Arizona",
+    "courseType": "Undergraduate Lecture",
+    "title": "ARC 321: Structures",
+    "students": "All third-year B.Arch. students",
+    "description": [
+      "This course introduces fundamental principles of structural behavior and structural design for architecture, with emphasis on developing structural intuition that can directly support architectural design rather than on extensive mathematical calculation. Topics include forces and equilibrium, graphic statics, tension and compression structures, beams, columns, trusses, member sizing, gravity and lateral systems, structural materials, connections, foundations, and computational structural analysis."
+    ],
+    "slug": "26_Fall_ARC321_Structures",
+    "thumbnail": "/teaching/26_Fall_ARC321_Structures/thumbnail.jpeg"
+  },
+  {
+    "semester": "2026 Fall",
+    "institution": "The University of Arizona",
+    "courseType": "Undergraduate Studio",
+    "title": "ARC 301: Design Studio III - Efficacy of Ecologies and Forces",
+    "students": "Magdalena Annala, Renata Gonzalez, Jesus Balderrama, Shatierre' Theresa Figueroa, Noah Green, Isabella Grossman, Jamie Ho, Isaac Leviton, Magdalena Lupercio, Maddie McCaskill, Luis Rodriguez, Kendall Schmitt, Kate Schweinberg, Cole Tomlinson, Parker Vaughn, Nick Woznick, Olivia Stendal",
+    "description": [
+      "ARC 301 Design Studio III: Efficacy of Ecologies and Forces explores the integration of architecture and place through the intersection of physical and cultural landscapes, with an emphasis on environmentally responsive design strategies. Students design a performing arts building at Tumamoc Hill in Tucson, Arizona, investigating the relationships between architecture, topography, environmental forces, and cultural context."
+    ],
+    "slug": "26_Fall_ARC301_Efficacy_of_Ecologies_and_Forces",
+    "thumbnail": "/teaching/26_Fall_ARC301_Efficacy_of_Ecologies_and_Forces/thumbnail.jpg"
+  },
+  {
     "semester": "2026 Spring",
     "institution": "Thomas Jefferson University",
     "courseType": "Undergraduate Seminar",
@@ -26,19 +50,6 @@ export const courses = [
     "thumbnail": "/teaching/26_Spring_D8/thumbnail.jpg"
   },
   {
-    "semester": "2025 Spring",
-    "institution": "Thomas Jefferson University",
-    "courseType": "Undergraduate Studio",
-    "title": "ARCH-412: Comprehensive Studio - Nondenominational Church",
-    "students": "Guada Bautista Bueno, Jack Dempsey, Juan Familia, Amanda Lane, Sophia Macri, David Moore, Jesse Orakpo, Gabriela Pacheco, Fiona Parks, Edward Reiff, Rayna Schloo, Bilge Uzun, Mikhaila Wagner",
-    "description": [
-      "This comprehensive design studio will work to understand how site design, envelope, structural, lighting and MEP systems integrate into a building. Central to the integration of these systems is the idea that you must first and foremost approach a building's design from a holistic position, one where many static and dynamic variables are viewed as interrelated elements and the project directly serves its occupants.",
-      "A modern interpretation of church is the integration of space, light, and structure. The style of iconic churches - gothic cathedrals for example - does not come from a preplanned notion of what a church should “look like”. It is a pure expression of structure reaching towards the heavens and sunlight as far as physically possible without collapse. The pointed arch is not a design motif, but a shape that directs structural loads around window openings smoothly while reducing outward thrust. Structure, space and light are seamlessly intertwined in the work. Antonio Gaudi's modern interpretations of gothic epitomize this overlap."
-    ],
-    "slug": "25_Spring_D8",
-    "thumbnail": "/teaching/25_Spring_D8/thumbnail.jpg"
-  },
-  {
     "semester": "2025 Fall",
     "institution": "Thomas Jefferson University",
     "courseType": "Undergraduate Studio",
@@ -50,6 +61,19 @@ export const courses = [
     ],
     "slug": "25_Fall_D8",
     "thumbnail": "/teaching/25_Fall_D8/thumbnail.jpg"
+  },
+  {
+    "semester": "2025 Spring",
+    "institution": "Thomas Jefferson University",
+    "courseType": "Undergraduate Studio",
+    "title": "ARCH-412: Comprehensive Studio - Nondenominational Church",
+    "students": "Guada Bautista Bueno, Jack Dempsey, Juan Familia, Amanda Lane, Sophia Macri, David Moore, Jesse Orakpo, Gabriela Pacheco, Fiona Parks, Edward Reiff, Rayna Schloo, Bilge Uzun, Mikhaila Wagner",
+    "description": [
+      "This comprehensive design studio will work to understand how site design, envelope, structural, lighting and MEP systems integrate into a building. Central to the integration of these systems is the idea that you must first and foremost approach a building's design from a holistic position, one where many static and dynamic variables are viewed as interrelated elements and the project directly serves its occupants.",
+      "A modern interpretation of church is the integration of space, light, and structure. The style of iconic churches - gothic cathedrals for example - does not come from a preplanned notion of what a church should “look like”. It is a pure expression of structure reaching towards the heavens and sunlight as far as physically possible without collapse. The pointed arch is not a design motif, but a shape that directs structural loads around window openings smoothly while reducing outward thrust. Structure, space and light are seamlessly intertwined in the work. Antonio Gaudi's modern interpretations of gothic epitomize this overlap."
+    ],
+    "slug": "25_Spring_D8",
+    "thumbnail": "/teaching/25_Spring_D8/thumbnail.jpg"
   },
   {
     "semester": "2024 Fall",

@@ -1,7 +1,7 @@
 import { profile } from "../data/profile.js?v=20260603-bio";
 import { projects } from "../data/projects.js?v=20260811-about-contact-align";
 import { publications } from "../data/publications.js?v=20260603-dissertation";
-import { courses, teachingThemes } from "../data/teaching.js?v=20260604-institution";
+import { courses, teachingThemes } from "../data/teaching.js?v=fall-first";
 import { homePhotos as homePhotoItems } from "../data/homePhotos.js?v=20260602";
 
 const navItems = [

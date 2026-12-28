@@ -127,6 +127,13 @@ for (const folder of folders) {
   console.log(`Updated ${folderPath}/index.html with ${gallery.length} media item${gallery.length === 1 ? "" : "s"}.`);
 }
 
+const termOrder = { spring: 1, summer: 2, fall: 3 };
+courses.sort((a, b) => {
+  const [yearA, termA] = a.semester.toLowerCase().split(/\s+/);
+  const [yearB, termB] = b.semester.toLowerCase().split(/\s+/);
+  return Number(yearB) - Number(yearA) || (termOrder[termB] ?? 0) - (termOrder[termA] ?? 0);
+});
+
 const data = courses.map(({ folder, ...course }) => course);
 await writeFile(output, `export const courses = ${JSON.stringify(data, null, 2)};\nexport const teachingThemes = [];\n`);
 console.log(`Updated ${output} with ${courses.length} course${courses.length === 1 ? "" : "s"}.`);
