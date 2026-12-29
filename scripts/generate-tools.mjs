@@ -17,6 +17,8 @@ const tools = [
     year: "2022 - current",
     downloadLabel: "Download PolyFrame 2",
     downloadHref: "https://www.food4rhino.com/en/app/polyframe-2",
+    documentationLabel: "polyframe.wiki",
+    documentationHref: "https://polyframe.wiki",
     acknowledgement: "This work is funded by the National Science Foundation CAREER Award (NSF CAREER-1944691).",
     description: [
       "PolyFrame 2 is a geometry-based, structural form-finding plugin for Rhinoceros 3D and Grasshopper implementing polyhedron-based 3D graphic statics.",
@@ -84,9 +86,17 @@ const mediaMarkup = (tool, file, index) => {
 };
 
 const actionRowMarkup = (tool) => {
+  const rows = [];
   if (tool.downloadHref && tool.downloadLabel) {
-    return `<dt>Download Link</dt>
-              <dd><a href="${tool.downloadHref}">${escapeHtml(tool.downloadLabel)}</a></dd>`;
+    rows.push(`<dt>Download Link</dt>
+              <dd><a href="${tool.downloadHref}">${escapeHtml(tool.downloadLabel)}</a></dd>`);
+  }
+  if (tool.documentationHref && tool.documentationLabel) {
+    rows.push(`<dt>Documentation</dt>
+              <dd><a href="${tool.documentationHref}">${escapeHtml(tool.documentationLabel)}</a></dd>`);
+  }
+  if (rows.length) {
+    return rows.join("\n              ");
   }
   if (tool.contributors) {
     return `<dt>Contributors</dt>
