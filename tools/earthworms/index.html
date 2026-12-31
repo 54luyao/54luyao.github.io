@@ -3,50 +3,337 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Earthworms | Yao Lu</title>
-    <meta name="description" content="Earthworms, a RhinoPython scripting environment for computational design workflows.">
+    <title>Earthworms documentation | Yao Lu</title>
+    <meta name="description" content="Earthworms, a Python notebook for Rhino 8 on macOS and Windows. Preview geometry, inspect variables and export animations.">
     <link rel="stylesheet" href="/styles/site.css?v=20260811-about-contact-align">
+    <link rel="stylesheet" href="guide.css">
     <script type="module" src="/scripts/main.js?v=20260811-about-contact-align"></script>
   </head>
   <body data-page="tools">
     <a class="skip-link" href="#main">Skip to content</a>
     <div data-layout></div>
     <main id="main" class="page-shell">
-      <section class="container section-tight tool-detail-section">
-        <article class="tool-detail">
-          <img class="tool-detail-image" src="/tools/logos/earthworms-01.png?v=20260811-about-contact-align" alt="Earthworms logo">
-          <div>
-            <p class="eyebrow">Rhino scripting</p>
-            <h1>Earthworms</h1>
-            <dl class="tool-info-list">
-              <dt>Developers</dt>
-              <dd>Yao Lu, Yang Yang</dd>
-              <dt>Year</dt>
-              <dd>2022</dd>
-              <dt>Download Link</dt>
-              <dd><a href="https://www.food4rhino.com/app/earthworms">Download Earthworms</a></dd>
-              <dt>Acknowledgement</dt>
-              <dd>This work is supported by Polyhedral Structures Lab at Weitzman School of Design, University of Pennsylvania.</dd>
-              <dt>Description</dt>
-              <dd>
-                <p>Earthworms provides a Python scripting environment with enhanced interactivity and flexibility based on RhinoPython.</p>
-                <p>The code in Earthworms is organized into cells that can be individually modified and executed. The variables defined and the results produced in previous code cells are inherited by the following cells.</p>
-                <p>It learns from notebook-style programming interfaces like Jupyter Notebook and Colab, aiming to simplify computational design exploration, multi-stage visualization, and debugging.</p>
-              </dd>
-            </dl>
-            <div class="text-links tool-detail-links">
-              <a href="/tools/">Back to Tools</a>
+      <div class="container guide">
+        <nav aria-label="Earthworms documentation">
+          <details open>
+            <summary>On this page</summary>
+            <a href="#overview">Earthworms</a>
+            <a href="#installation">Installation</a>
+            <a href="#quick-overview">Quick overview</a>
+            <a href="#start">Get started</a>
+            <a href="#window">Notebook toolbar</a>
+            <a href="#cell-types">Cells</a>
+            <a href="#controls">Cell controls</a>
+            <a href="#cells">Run code step by step</a>
+            <a href="#geometry">Inspect geometry</a>
+            <a href="#markdown">Write notes in Markdown</a>
+            <a href="#interactive">Embed GeoGebra or Desmos</a>
+            <a href="#videos">Embed a video</a>
+            <a href="#animation">Export an animation</a>
+            <a href="#debugging">Find a failing line</a>
+            <a href="#examples">Example library</a>
+          </details>
+        </nav>
+        <article>
+          <section id="overview">
+            <header><img src="images/earthworms.png" width="76" alt=""><div><p class="eyebrow">Python notebook for Rhino 8</p><h1>Earthworms</h1></div></header>
+            <p class="lead">Earthworms is a Python notebook for Rhino. You can run your code in small steps and reuse the results of earlier steps. Preview a shape in the viewport, adjust its dimensions, and add it to your model when you’re ready.</p>
+            <p class="lead">The notebook format lets you embed formatted notes, images, interactive models and videos alongside your code. Earthworms saves notebooks as standard Python files (.py), so you can open and edit them in conventional Python editors.</p>
+          </section>
+          <section id="installation">
+            <h2>Installation</h2>
+            <p>Use Rhino 8 (version 8.37 or later) or Rhino 9 on macOS or Windows. If you already have Rhino open, the easiest way to install Earthworms is through its built-in Package Manager. Choose one of the two methods below.</p>
+            <h3>Rhino Package Manager</h3>
+            <ol>
+              <li>In Rhino, choose <strong>Tools → Package Manager</strong> or type <code>PackageManager</code> in the command line and press Enter.</li>
+              <li>In the <strong>Online</strong> tab, search for <strong>Earthworms</strong> and select it in the results.</li>
+              <li>Click <strong>Install</strong>. Once installation finishes, restart Rhino.</li>
+            </ol>
+            <h3>Food4Rhino</h3>
+            <p>Open the <a href="https://www.food4rhino.com/app/earthworms">Earthworms page on Food4Rhino ↗</a> and choose the Rhino 8 download. If you receive a <code>.yak</code> package, double-click it to install it, then restart Rhino.</p>
+          </section>
+          <section id="quick-overview">
+            <h2>Quick overview</h2>
+            <p>Watch a Python notebook in action inside Rhino. As each cell runs, follow the changes in the viewport to see how the shape takes form.</p>
+            <figure><video controls playsinline preload="none" poster="1.jpg" aria-label="Run consecutive cells and check each result in Rhino." src="1.mp4"></video></figure>
+            <p>To follow along in Rhino, start by opening your first notebook. You’ll learn how to use the toolbar and cell controls, then write two Python cells to preview a sphere.</p>
+          </section>
+          <section id="start">
+            <h2>Get started</h2>
+            <p>In Rhino’s command line, type <code>Earthworms</code> and press Enter. You should see the Earthworms window open inside Rhino.</p>
+            <figure>
+              <img src="Earthworms_window.png" width="1824" height="1848" style="height: auto" alt="Earthworms notebook window in Rhino after launch.">
+            </figure>
+          </section>
+          <section id="window">
+            <h2>Notebook toolbar</h2>
+            <p>The toolbar stays at the top of the Earthworms window as you scroll. It shows which Python file you’re editing and which Rhino model receives your geometry.</p>
+            <figure class="ew-window" aria-hidden="true">
+              <div><b>Earthworms</b><span>Untitled</span><span>Undo delete</span><span>New</span><span>Open ▾</span><span>Save</span><span>Save as</span><span>Preview</span><span>Variables</span></div>
+              <div><b>Python 3</b><span>Running cell 2</span><span>Reset session</span><span class="ew-run">▶ Run all</span></div>
+            </figure>
+            <h3>Manage files</h3>
+            <p>Choose <strong>New</strong> for a blank notebook or <strong>Open</strong> to load a Python file or a <a href="#examples">bundled example</a>. <strong>Save</strong> updates the current file. <strong>Save as</strong> lets you choose a new name or location. If you delete a cell, <strong>Undo delete</strong> appears beside the filename.</p>
+            <h3>Check the Python session</h3>
+            <p>Next to <strong>Python 3</strong>, the status tells you which cell is running or where execution stopped. <strong>Run all</strong> executes the notebook from top to bottom. To check that your code works from a fresh start, choose <strong>Reset session</strong> to clear stored variables and cell outputs, then choose <strong>Run all</strong>.</p>
+            <h3>Inspect results</h3>
+            <p>Use <strong>Preview</strong> to adjust the color and transparency of geometry in the viewport. Open <strong>Variables</strong> to inspect values from earlier cells, <a href="#geometry">highlight a shape or add it to the Rhino model</a>.</p>
+          </section>
+          <section id="cell-types">
+            <h2>Cells</h2>
+            <p>Earthworms notebooks have two types of cells.</p>
+            <ul>
+              <li><strong>Code cells</strong> run Python and show results. Choose <strong>+ Code</strong> to add a step that uses variables from earlier cells.</li>
+              <li><strong>Markdown cells</strong> display formatted notes and images. Choose <strong>+ Markdown</strong> to <a href="#markdown">add instructions or a diagram</a> beside your code.</li>
+            </ul>
+            <figure>
+              <div class="cell-toolbar"><span>+ Code</span><span>+ Markdown</span></div>
+              <figcaption>In Earthworms, hover between cells or below the last cell to reveal these buttons.</figcaption>
+            </figure>
+          </section>
+          <section id="controls">
+            <h2>Cell controls</h2>
+            <p>Hover over a cell or click inside its editor to reveal the toolbar. This example shows a code cell after its first run.</p>
+            <figure>
+              <div class="ew-cell" aria-hidden="true">
+                <div class="ew-tools">
+                  <b>[1]</b><span>2 ms</span>
+                  <span>↑</span><span>↓</span><span>−</span>
+                  <span class="ew-range">Run range… ⌄</span><span class="ew-run">▶ Run</span>
+                </div>
+                <div class="ew-source"><span>1<br>2</span><code>radius = <em>5</em><br><strong>print</strong>(radius)</code></div>
+                <div class="ew-result">5</div>
+              </div>
+              <figcaption>The cell prints 5 below the editor. The number in brackets shows execution order, and 2 ms is the time this run took.</figcaption>
+            </figure>
+            <ul>
+              <li><strong>▶ Run</strong> executes this cell. Press <kbd>Shift + Enter</kbd> to run it and move to the next code cell.</li>
+              <li><strong>Run range…</strong> lets you run several cells in order. Choose <strong>Run through this cell</strong> to start at the top and stop here, or <strong>Run from this cell</strong> to start here and continue to the end. Both include the current cell.</li>
+              <li><strong>↑</strong> and <strong>↓</strong> move the cell one position up or down. After moving a calculation, rerun any cells that depend on it.</li>
+              <li><strong>−</strong> deletes the cell. Earthworms keeps at least one cell in the notebook.</li>
+            </ul>
+            <p>In a <a href="#markdown">Markdown cell</a>, double-click the formatted text to reveal the editor. Choose <strong>Render</strong> to display the formatted note again.</p>
+            <h3>Stop a running cell</h3>
+            <p>While a cell runs, <strong>▶ Run</strong> changes to <strong>■ Stop</strong>. If your script takes too long or gets stuck in an infinite loop, click <strong>■ Stop</strong>.</p>
+            <figure>
+              <div class="ew-cell ew-lesson" aria-hidden="true">
+                <div class="ew-tools">
+                  <b>[ ]</b><span>8.4 s</span>
+                  <span>↑</span><span>↓</span><span>−</span>
+                  <span class="ew-range">Run range… ⌄</span><span class="ew-run">■ Stop</span>
+                </div>
+                <div class="ew-source"><span>1<br>2<br>3</span><code>count = <em>0</em>
+<strong>while True</strong>:
+    count += <em>1</em></code></div>
+              </div>
+              <figcaption>This loop has no exit condition. After you click Stop, the button reads “Stopping…” until Python reaches the next checkpoint. A Rhino operation may need to finish first.</figcaption>
+            </figure>
+            <p>Earthworms restores the variables you had before the cell ran. For example, if <code>count</code> was 5 before this loop started, it returns to 5. Changes made directly to existing objects or files can persist. If the script changed your Rhino document, use Rhino’s <strong>Undo</strong> command or reverse the changes manually.</p>
+          </section>
+          <section id="cells">
+            <h2>Run code step by step</h2>
+            <h3>Try it in a new notebook</h3>
+            <p>Choose <strong>New</strong>. In the first cell, set a radius and print its value.</p>
+            <div class="ew-cell ew-lesson">
+                <div class="ew-tools">
+                  <b>[1]</b><span>2 ms</span>
+                  <span>↑</span><span>↓</span><span>−</span>
+                  <span class="ew-range">Run range… ⌄</span><span class="ew-run">▶ Run</span>
+                </div>
+                <div class="ew-source"><span aria-hidden="true">1<br>2</span><code>radius = <em>5</em>
+<strong>print</strong>(<i>f"The radius is </i>{radius}<i> Rhino units."</i>)</code></div>
+                <div class="ew-result">The radius is 5 Rhino units.</div>
             </div>
-          </div>
+            <p>Run the first cell, then use <code>radius</code> in the second cell. Leave <code>ball</code> on the last line so Earthworms previews the sphere in Rhino.</p>
+            <div class="ew-cell ew-lesson">
+                <div class="ew-tools">
+                  <b>[2]</b><span>3 ms</span>
+                  <span>↑</span><span>↓</span><span>−</span>
+                  <span class="ew-range">Run range… ⌄</span><span class="ew-run">▶ Run</span>
+                </div>
+                <div class="ew-source"><span aria-hidden="true">1<br>2<br>3<br>4</span><code><strong>import</strong> Rhino.Geometry <strong>as</strong> rg
+
+ball = rg.Sphere(rg.Point3d.Origin, radius)
+ball</code></div>
+
+            </div>
+            <figure>
+              <img loading="lazy" src="sphere_screenshot.png" width="2366" height="1310" style="height: auto" alt="Sphere preview in Rhino after running the second Earthworms cell.">
+              <figcaption>The second cell displays the sphere in Rhino’s viewport. The preview color and shading depend on your Earthworms preview settings.</figcaption>
+            </figure>
+            <p>Change the radius to 10. Run the first cell again, then the second. The sphere doubles in size because the second cell rebuilds it with the new value.</p>
+          </section>
+          <section id="geometry">
+            <h2>Inspect geometry</h2>
+            <p>After running the <a href="#cells">sphere example</a>, open <strong>Variables</strong> in the notebook toolbar. Find <code>ball</code> in the right-hand pane. Its type is <code>Sphere</code>, and the two controls below it let you locate the sphere or keep a copy.</p>
+            <figure>
+              <img loading="lazy" src="variable_pane.png" width="912" height="924" style="height: auto" alt="Variables pane with Highlight and Add to model below ball, followed by radius and rg.">
+            </figure>
+            <p>Click <strong>Highlight</strong> to pick out the sphere in Rhino’s viewport. Choose <strong>Clear highlight</strong> to return to the normal preview color.</p>
+            <figure>
+              <img loading="lazy" src="sphere_highlighted_screenshot.png" width="2366" height="1310" style="height: auto" alt="Rhino viewport showing the sphere highlighted from the Variables pane.">
+              <figcaption>Rhino’s viewport shows the sphere stored in <code>ball</code> in the highlight color.</figcaption>
+            </figure>
+            <p>Choose <strong>Add to model</strong> to create a copy on the current layer. The copy stays in your model when you rerun the cell.</p>
+            <h3>Customize preview colors</h3>
+            <p>Click <strong>Preview</strong> in the toolbar. Choose separate colors for the regular preview and highlighted geometry, adjust the <strong>Transparency</strong> slider, then click <strong>OK</strong>.</p>
+            <figure>
+              <img loading="lazy" src="Preview_setting.png" width="660" height="302" style="height: auto" alt="Preview settings with a blue preview color, orange highlight color and 55% transparency.">
+            </figure>
+          </section>
+          <section id="markdown">
+            <h2>Write notes in Markdown</h2>
+            <p>Click <strong>+ Markdown</strong> between two cells to add a note. Try placing this exercise above the sphere code from <a href="#cells">Run code step by step</a>.</p>
+            <pre><code>## Compare two spheres
+
+1. Set `radius` to **5** and run both cells.
+2. Change `radius` to **10** and run them again.
+
+What happens to the **diameter**?</code></pre>
+            <p>Click <strong>Render</strong> or press <kbd>Shift + Enter</kbd> to see the heading, numbered list and bold text. Double-click the formatted note to edit it again.</p>
+            <div class="ew-note" role="group" aria-label="Rendered Markdown example">
+              <h3>Compare two spheres</h3>
+              <ol>
+                <li>Set <code>radius</code> to <strong>5</strong> and run both cells.</li>
+                <li>Change <code>radius</code> to <strong>10</strong> and run them again.</li>
+              </ol>
+              <p>What happens to the <strong>diameter</strong>?</p>
+            </div>
+            <h3>Add a diagram or image</h3>
+            <p>Save your notebook and create an <code>images</code> folder beside the <code>.py</code> file. <a href="images/earthworms.png" download="earthworms.png">Download the transparent Earthworms logo</a> and save it in that folder as <code>earthworms.png</code>.</p>
+            <p>Paste this line into a Markdown cell and click <strong>Render</strong>.</p>
+            <pre><code>![Earthworms logo](./images/earthworms.png)</code></pre>
+            <div class="ew-note"><img src="images/earthworms.png" alt="Earthworms logo" width="167" height="167"></div>
+            <p>When sharing the notebook, include the <code>images</code> folder. Example 04 also shows how to embed images directly in the file for offline use. Earthworms saves Markdown cells as Python comments, so Python skips the notes when it runs the script.</p>
+            <h3>Markdown reference</h3>
+            <ul>
+              <li><a href="https://www.markdownguide.org/basic-syntax/">Markdown Guide · Basic syntax</a> covers headings, emphasis, lists, links and images.</li>
+              <li><a href="https://www.markdownguide.org/extended-syntax/">Markdown Guide · Extended syntax</a> includes tables and fenced code blocks. Support for other extensions varies by editor.</li>
+              <li><a href="https://spec.commonmark.org/current/">CommonMark specification</a> gives the complete rules for standard Markdown, with examples of how each one renders.</li>
+            </ul>
+          </section>
+          <section id="interactive">
+            <h2>Embed GeoGebra or Desmos</h2>
+            <p>Open Example 06 or put this dictionary on the last line of a Python cell. Run it while connected to the internet. Drag a control in the embedded model to explore the geometry inside the notebook.</p>
+            <pre><code>{"embed": "https://www.geogebra.org/m/tdkpavt3"}</code></pre><figure><video controls playsinline preload="none" poster="2.jpg" aria-label="Load an interactive GeoGebra model in a notebook cell." src="2.mp4"></video><figcaption>Load an interactive GeoGebra model in a notebook cell.</figcaption></figure><p>Replace the URL with a Desmos graph to display it in the same way. To resize the frame, add <code>"width"</code> and <code>"height"</code> in pixels, as in the next example.</p>
+          </section>
+          <section id="videos">
+            <h2>Embed a video</h2>
+            <p>In Example 07, a Python cell returns a video player. Paste a YouTube or Vimeo link as the value of <code>embed</code>, then run the cell. An internet connection is required for playback.</p>
+            <pre><code>{"embed": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+ "width": 800, "height": 450}</code></pre><figure><video controls playsinline preload="none" poster="3.jpg" aria-label="Place a video beside the exercise it demonstrates." src="3.mp4"></video><figcaption>Place a video beside the exercise it demonstrates.</figcaption></figure>
+          </section>
+          <section id="animation">
+            <h2>Export an animation</h2>
+            <p>Open Example 10 and run the first cell to preview a circular track in Rhino.</p>
+            <div class="ew-cell ew-lesson">
+                <div class="ew-tools">
+                  <b>[1]</b><span>2 ms</span>
+                  <span>↑</span><span>↓</span><span>−</span>
+                  <span class="ew-range">Run range… ⌄</span><span class="ew-run">▶ Run</span>
+                </div>
+                <div class="ew-source"><span aria-hidden="true">1<br>2<br>3<br>4<br>5<br>6</span><code><strong>import</strong> Rhino.Geometry <strong>as</strong> rg
+<strong>import</strong> math
+
+track = rg.Circle(rg.Plane.WorldXY, <em>5</em>)
+
+track</code></div>
+            </div>
+            <p>Activate Rhino’s <strong>Top</strong> viewport and center the circle with space around its edge. Earthworms keeps this camera position for every frame.</p>
+            <p>Run the second cell and choose a GIF filename. The generator supplies 60 positions around the circle. At 20 frames per second, the point completes one orbit in three seconds.</p>
+            <div class="ew-cell ew-lesson">
+                <div class="ew-tools">
+                  <b>[2]</b><span>3 ms</span>
+                  <span>↑</span><span>↓</span><span>−</span>
+                  <span class="ew-range">Run range… ⌄</span><span class="ew-run">▶ Run</span>
+                </div>
+                <div class="ew-source"><span aria-hidden="true">1<br>2<br>3<br>4<br>5</span><code><strong>def</strong> orbit():
+    <strong>for</strong> i <strong>in</strong> <strong>range</strong>(<em>60</em>):
+        <strong>yield</strong> track.PointAt(<em>2</em> * math.pi * i / <em>60</em>)
+
+path = earthworms.animate(orbit(), <em>1280</em>, <em>720</em>, background=track, gif=<strong>True</strong>, fps=<em>20</em>)</code></div>
+            </div>
+            <figure>
+              <img loading="lazy" src="animation.gif" width="1280" height="720" style="height: auto" alt="A point travels around a circular track in Rhino’s Top viewport.">
+              <figcaption>Example 10 · A looping GIF exported from Rhino.</figcaption>
+            </figure>
+            <p><code>background=track</code> keeps the circle visible throughout the loop. To export numbered PNGs, run the final example cell, which passes a list of frames and omits <code>gif=True</code>.</p>
+          </section>
+          <section id="debugging">
+            <h2>Find a failing line</h2>
+            <p>In Example 05, run the first two code cells to create a ring of 16 points. Uncomment <code>broken = points[999]</code> in the third cell and run it. Click the cell and line number in the error to jump back to the code. Inspect <code>points</code> in Variables and try <code>points[15]</code> for the last point.</p>
+            <figure>
+              <div class="ew-cell ew-lesson">
+                <div class="ew-tools" aria-hidden="true">
+                  <b>[!]</b><span>3 ms</span>
+                  <span>↑</span><span>↓</span><span>−</span>
+                  <span class="ew-range">Run range… ⌄</span><span class="ew-run">▶ Run</span>
+                </div>
+                <div class="ew-source"><span aria-hidden="true">1<br>2<br>3<br>4<br>5</span><code><i># Uncomment the line below to test clickable traceback jump-to-line:</i>
+broken = points[<em>999</em>]
+
+lines = [rg.Line(rg.Point3d.Origin, pt) <strong>for</strong> pt <strong>in</strong> points]
+lines</code></div>
+                <div class="ew-result ew-error">Traceback (most recent call last):<br>  <u>File "Cell 3", line 2</u>, in &lt;module&gt;<br><strong>IndexError: list index out of range</strong></div>
+              </div>
+              <figcaption>In Earthworms, click the underlined location to jump to line 2. The 16 points have indices 0 through 15, so index 999 is out of range.</figcaption>
+            </figure>
+          </section>
+          <section id="examples">
+            <h2>Example library</h2>
+            <p>Use <strong>Open</strong> to explore the 11 bundled notebooks. Choose <strong>Save as</strong> to keep your edits in a separate Python file.</p>
+            <ol>
+              <li><a href="#cells">Introduction to Earthworms</a></li>
+              <li><a href="#geometry">Previewing geometry in Rhino</a></li>
+              <li>Displaying tables and images from Python</li>
+              <li><a href="#markdown">Formatting notes and adding images with Markdown</a></li>
+              <li><a href="#debugging">Finding and fixing errors with clickable links</a></li>
+              <li><a href="#interactive">Interactive iframes: GeoGebra</a></li>
+              <li><a href="#videos">Embedded videos: YouTube and Vimeo</a></li>
+              <li>Importing Python packages: NumPy</li>
+              <li>Calling plugins from Python: Kangaroo gravity form finding</li>
+              <li><a href="#animation">Exporting an animation</a></li>
+              <li>Using Earthworms files in other Python editors</li>
+            </ol>
+            <figure>
+              <div class="ew-menu-demo" aria-hidden="true">
+                <div class="ew-menu-bar"><span>New</span><span>Open ▾</span><span>Save</span><span>Save as</span><span>Preview</span><span>Variables</span></div>
+                <div class="ew-menus">
+                  <div class="ew-popup"><div>From computer…</div><div>Example files <span>▸</span></div></div>
+                  <ol class="ew-popup">
+                    <li>Introduction to Earthworms</li>
+                    <li>Previewing geometry in Rhino</li>
+                    <li>Displaying tables and images from Python</li>
+                    <li>Formatting notes and adding images with Markdown</li>
+                    <li>Finding and fixing errors with clickable links</li>
+                    <li>Interactive iframes: GeoGebra</li>
+                    <li>Embedded videos: YouTube and Vimeo</li>
+                    <li>Importing Python packages: NumPy</li>
+                    <li>Calling plugins from Python: Kangaroo gravity form finding</li>
+                    <li>Exporting an animation</li>
+                    <li>Using Earthworms files in other Python editors</li>
+                  </ol>
+                </div>
+              </div>
+              <figcaption>Choose <strong>Open → Example files</strong>, then select a notebook from the submenu.</figcaption>
+            </figure>
+            <p>Developed by Yao Lu and Yang Yang, 2022–present. This work is supported by CAPLA at the University of Arizona.</p><a href="/tools/">Back to Tools</a>
+          </section>
         </article>
-        <div class="tool-demo-gallery" aria-label="Earthworms demos">
-          <img src="/tools/earthworms/1_mac.png?v=20260811-about-contact-align" alt="Earthworms demo 1">
-          <img src="/tools/earthworms/2_windows.png?v=20260811-about-contact-align" alt="Earthworms demo 2">
-          <video src="/tools/earthworms/3_simple_example.mov?v=20260811-about-contact-align" controls muted playsinline></video>
-          <video src="/tools/earthworms/4_sphere_relaxing_accelerated.mp4?v=20260811-about-contact-align" controls muted playsinline></video>
-        </div>
-      </section>
+      </div>
     </main>
     <div data-footer></div>
+    <script>
+      const menu = document.querySelector(".guide details");
+      const compact = matchMedia("(max-width: 800px)");
+      function updateMenu() {
+        menu.open = !compact.matches;
+      }
+      updateMenu();
+      compact.addEventListener("change", updateMenu);
+      menu.addEventListener("click", event => {
+        if (compact.matches && event.target.closest("a")) menu.open = false;
+      });
+    </script>
   </body>
 </html>

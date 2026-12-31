@@ -27,23 +27,6 @@ const tools = [
     ]
   },
   {
-    slug: "earthworms",
-    title: "Earthworms",
-    meta: "Earthworms, a RhinoPython scripting environment for computational design workflows.",
-    logo: "/tools/logos/earthworms-01.png",
-    category: "Rhino scripting",
-    developers: "Yao Lu, Yang Yang",
-    year: "2022",
-    downloadLabel: "Download Earthworms",
-    downloadHref: "https://www.food4rhino.com/app/earthworms",
-    acknowledgement: "This work is supported by Polyhedral Structures Lab at Weitzman School of Design, University of Pennsylvania.",
-    description: [
-      "Earthworms provides a Python scripting environment with enhanced interactivity and flexibility based on RhinoPython.",
-      "The code in Earthworms is organized into cells that can be individually modified and executed. The variables defined and the results produced in previous code cells are inherited by the following cells.",
-      "It learns from notebook-style programming interfaces like Jupyter Notebook and Colab, aiming to simplify computational design exploration, multi-stage visualization, and debugging."
-    ]
-  },
-  {
     slug: "polybrick",
     title: "PolyBrick",
     meta: "PolyBrick, a Grasshopper plugin for load-responsive lattice generation.",
