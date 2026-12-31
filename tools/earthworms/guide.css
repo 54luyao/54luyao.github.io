@@ -1,0 +1,186 @@
+.guide {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 790px);
+  gap: clamp(2rem, 6vw, 7rem);
+  padding-block: 3rem;
+  align-items: start;
+  justify-content: center;
+}
+.guide nav {
+  position: sticky;
+  top: 105px;
+  background: var(--bg);
+  border-left: 2px solid var(--line);
+  padding: 1rem;
+  z-index: 2;
+  max-height: calc(100svh - 115px);
+  overflow: auto;
+}
+.guide summary { font-weight: bold; cursor: pointer; }
+.guide nav a { display: block; padding-top: .65rem; }
+.guide section { scroll-margin-top: 105px; padding-bottom: 2rem; }
+.guide section + section { border-top: 1px solid var(--line); padding-top: 2rem; }
+.guide header { display: flex; align-items: center; gap: 1rem; }
+.guide h1 { font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.2; margin: 0; }
+.guide h2 { font-size: clamp(1.1rem, 1.8vw, 1.35rem); line-height: 1.2; margin: 0 0 .75rem; }
+.guide h3 { font-size: 1rem; }
+.guide { font-size: .9rem; }
+.guide .lead { font-size: 1rem; }
+.guide .download { display: inline-block; background: var(--accent); color: white; padding: .55rem 1rem; }
+.guide figure { margin: 1.5rem 0; }
+.guide #start, .guide #geometry { padding-bottom: 1rem; }
+.guide #start figure, .guide #geometry figure:last-child { margin-bottom: 0; }
+.guide figure img, .guide video { display: block; width: 100%; border-radius: 5px; }
+.guide video { aspect-ratio: 16/9; background: black; }
+.guide figcaption { color: var(--muted); margin-top: .5rem; }
+.guide code, .guide kbd { font: .94em Menlo, monospace; }
+.guide pre { overflow: auto; padding: 1rem; background: #202831; color: #e0fff6; line-height: 1.65; }
+.guide article { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 800px) {
+  .guide { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-block: 1rem; }
+  .guide nav { top: 76px; padding: .7rem; border-bottom: 1px solid var(--line); }
+  .guide section { scroll-margin-top: 142px; }
+  .guide header img { width: 52px; }
+}
+
+.cell-toolbar {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 1rem;
+  background: #1b1e24;
+  border-block: 1px solid #414853;
+}
+
+.cell-toolbar span {
+  padding: 3px 10px;
+  border: 1px solid #414853;
+  border-radius: 6px;
+  background: #282c34;
+  color: #eef2f6;
+  font: 12px/1.4 -apple-system, "Segoe UI", sans-serif;
+}
+
+.ew-cell {
+  background: #282c34;
+  color: #eef2f6;
+  border: 1px solid #74dcc3;
+  border-radius: 10px;
+  overflow: hidden;
+  font: 13px/1.6 Menlo, monospace;
+}
+.ew-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 7px 10px;
+  border-bottom: 1px solid #414853;
+  font: 12px -apple-system, "Segoe UI", sans-serif;
+}
+.ew-tools b { color: #74dcc3; font-family: Menlo, monospace; }
+.ew-tools span { padding: 5px 8px; border-radius: 5px; }
+.ew-tools span:first-of-type { margin-right: auto; color: #afbaca; }
+.ew-range { border: 1px solid #414853; }
+.ew-run { background: #007464; color: white; }
+.ew-source { display: flex; padding-block: 10px; }
+.ew-source span { color: #afbaca; background: #1b1e24; padding-inline: 10px; margin-right: 10px; }
+.ew-source code { font: inherit; }
+.ew-source em { color: #98c379; font-style: normal; }
+.ew-source strong { color: #c678dd; font-weight: normal; }
+.ew-result { padding: 10px 14px; border-top: 1px solid #414853; background: #1b1e24; }
+
+.guide .ew-note {
+  margin: 1rem 0 1.5rem;
+  padding: 16px 20px;
+  background: #282c34;
+  color: #eef2f6;
+  border: 1px solid #414853;
+  border-radius: 10px;
+  font: 14px/1.6 -apple-system, "Segoe UI", sans-serif;
+}
+.guide .ew-note h3 { font-size: 1.3em; margin: 0 0 .6em; }
+.guide .ew-note ol { padding-left: 1.6em; margin: 0 0 .8em; }
+.guide .ew-note p, .guide .ew-note li { color: inherit; font-size: inherit; margin: 0; }
+.guide .ew-note code { background: #203d39; color: #74dcc3; padding: 2px 4px; border-radius: 4px; }
+
+.ew-lesson { margin: 1rem 0; border-color: #414853; }
+.ew-lesson .ew-source {
+  overflow-x: auto;
+  white-space: pre;
+  font: 14px/1.6 Menlo, Consolas, monospace;
+  padding: 8px 0;
+}
+.ew-lesson .ew-source span { min-width: 38px; text-align: right; background: transparent; margin-right: 0; }
+.ew-lesson .ew-source code { padding: 0 12px 0 0; background: transparent; color: #eef2f6; white-space: pre; }
+.ew-lesson i { color: #98c379; font-style: normal; }
+.ew-lesson em { color: #d19a66; }
+.ew-lesson .ew-result { background: #203d39; padding: 12px 16px; }
+.ew-menu-demo {
+  background: #1b1e24;
+  color: #eef2f6;
+  border-radius: 10px;
+  font: 13px/1.45 -apple-system, "Segoe UI", sans-serif;
+  padding-bottom: 20px;
+}
+.ew-menu-bar {
+  flex-wrap: wrap;
+  display: flex;
+  gap: 5px;
+  padding: 10px;
+  background: #282c34;
+  border-radius: 10px 10px 0 0;
+  border-bottom: 1px solid #414853;
+}
+.ew-menu-bar span { padding: 5px 9px; }
+.ew-menus {
+  display: flex;
+  align-items: flex-start;
+  padding: 0 12px 0 60px;
+  gap: 3px;
+}
+.ew-menu-demo .ew-popup {
+  margin: 0;
+  background: #282c34;
+  border: 1px solid #414853;
+  border-radius: 8px;
+  padding: 5px;
+  box-shadow: 0 6px 18px #0004;
+}
+.ew-popup div, .guide .ew-popup li { font: inherit; color: inherit; padding: 4px 10px; margin: 0; }
+.ew-popup div { white-space: nowrap; }
+.ew-popup span { margin-left: 14px; }
+.ew-menu-demo ol.ew-popup { margin-top: 32px; list-style-position: inside; }
+.ew-menu-bar span:nth-child(2), .ew-popup div:last-child, .ew-popup li:first-child {
+  background: #007464;
+  color: white;
+  border-radius: 5px;
+}
+@media (max-width: 680px) {
+  .ew-menus { flex-direction: column; padding: 0 10px; }
+  .ew-menu-demo ol.ew-popup { margin: 0 0 0 12px; }
+  .ew-popup span { display: inline-block; transform: rotate(90deg); }
+}
+
+.guide .ew-window {
+  background: #282c34;
+  color: #eef2f6;
+  padding: 12px 14px;
+  border: 1px solid #414853;
+  border-radius: 10px;
+  font: 13px/1.5 -apple-system, "Segoe UI", sans-serif;
+}
+.ew-window div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.ew-window div + div { margin-top: 9px; }
+.ew-window span:first-of-type { color: #afbaca; margin-right: auto; }
+.ew-window div + div b { color: #74dcc3; font: bold 12px Menlo, monospace; }
+.ew-window .ew-run { padding: 5px 9px; border-radius: 6px; }
+
+.ew-lesson .ew-result.ew-error {
+  background: #43282d;
+  color: #ffb5ae;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ew-error u { text-underline-offset: 3px; }
+.ew-error strong { color: inherit; }
